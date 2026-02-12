@@ -7,7 +7,10 @@ An intelligent agentic framework that searches Google Drive folders for PDFs bas
 - **Smart Google Drive Search**: Automatically finds relevant folders based on your prompts
 - **PDF Content Extraction**: Reads and processes PDF content from selected folders
 - **Medical Content Integration**: Searches RadiologyAssistant.nl for related medical information
-- **AI-Powered Coordination**: Uses LangChain agents to intelligently combine results from both sources
+- **AI-Powered Coordination**: Intelligently combines results from both sources
+- **Multiple Interface Options**: Choose from terminal chat, web chat, or simple Q&A modes
+- **Conversation History**: Persistent chat sessions with context awareness
+- **Real-time Streaming**: Live response streaming for better user experience
 - **Natural Language Interface**: Simple text-based queries for complex multi-source searches
 
 ## Setup
@@ -40,17 +43,51 @@ An intelligent agentic framework that searches Google Drive folders for PDFs bas
 
 ## Usage
 
-1. Run the application:
-   ```bash
-   python main.py
-   ```
+### Interface Options
 
-2. On first run, authenticate with Google Drive (browser will open)
+The framework offers three different ways to interact with it:
 
-3. Enter your queries in natural language:
-   - "Find information about chest X-rays in my radiology folder"
-   - "Search for CT scan protocols and related medical information"
-   - "Look for MRI safety documents in my safety folder"
+#### 1. 🖥️ Terminal Chat Mode (Default)
+```bash
+python main.py
+# or
+python main.py --chat
+```
+- Interactive conversation with history
+- Streaming responses with visual formatting
+- Session persistence across runs
+- Commands: `quit`, `clear`, `history`, `help`
+
+#### 2. 🌐 Web Chat Interface
+```bash
+python main.py --web
+```
+- Modern web-based chat interface
+- Real-time messaging with Socket.IO
+- Beautiful UI with typing indicators
+- Access via browser at http://localhost:5000
+
+#### 3. 📝 Simple Q&A Mode
+```bash
+python main.py --simple
+```
+- Original single question/answer interface
+- No conversation history
+- Minimal interface for quick queries
+
+### First Run Setup
+
+1. On first run, authenticate with Google Drive (browser will open)
+2. Grant permissions to access your Google Drive
+3. A `token.json` file will be created automatically (kept secure)
+
+### Example Queries
+
+Enter your queries in natural language:
+- "Find information about chest X-rays in my radiology folder"
+- "Search for CT scan protocols and related medical information"
+- "Look for MRI safety documents in my safety folder"
+- "What are the latest guidelines for cardiac MRI in my cardiology PDFs?"
 
 ## Project Structure
 
@@ -61,8 +98,12 @@ drive-extraction-search-web/
 ├── google_drive_tool.py      # Google Drive API integration
 ├── radiology_search_tool.py  # RadiologyAssistant.nl scraping
 ├── main.py                   # Application entry point
+├── chat_interface.py         # Terminal chat interface
+├── web_chat.py              # Web-based chat interface
 ├── setup_guide.py           # Setup instructions
 ├── requirements.txt         # Python dependencies
+├── templates/               # Web interface templates
+│   └── chat.html           # Web chat HTML template
 └── README.md               # This file
 ```
 
